@@ -84,7 +84,7 @@ function TicketScan({ reduced }: { reduced: boolean }) {
   );
 }
 
-export function Hero({ mod }: { mod: Mod | null }) {
+export function Hero({ mod, total }: { mod: Mod | null; total: number }) {
   const glowRef = useRef<HTMLDivElement>(null);
   const reduced = useHydratedReducedMotion();
   const category = mod ? getCategory(mod.category) : undefined;
@@ -242,7 +242,7 @@ export function Hero({ mod }: { mod: Mod | null }) {
                 transition={{ duration: 0.6, delay: 0.7 }}
                 className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-4 font-mono text-[9px] uppercase tracking-[0.14em] text-steel sm:gap-x-5"
               >
-                <span>24 files</span>
+                <span>{total} files</span>
                 <span className="hidden size-0.5 rounded-full bg-steel/60 sm:block" aria-hidden />
                 <span>6 categories</span>
                 <span className="hidden size-0.5 rounded-full bg-steel/60 sm:block" aria-hidden />
@@ -271,7 +271,7 @@ export function Hero({ mod }: { mod: Mod | null }) {
                     <StatusDot className="animate-soft-pulse" />
                     Featured drop
                   </span>
-                  <span>001 / 024</span>
+                  <span>LIVE / 001</span>
                 </div>
 
                 <Link
@@ -359,7 +359,7 @@ export function Hero({ mod }: { mod: Mod | null }) {
               <div className="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[8px] uppercase tracking-[0.14em] text-steel/60">
                 <span className="flex items-center gap-2">
                   <Fingerprint className="size-3" strokeWidth={1.5} />
-                  Hash checked / demo build
+                  Hash checked / archive build
                 </span>
                 <span className={cn("flex items-center gap-1.5", reduced && "text-lime")}>
                   <span className="size-1 bg-lime" aria-hidden />

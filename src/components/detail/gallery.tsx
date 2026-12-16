@@ -35,7 +35,7 @@ export function Gallery({ mod }: { mod: Mod }) {
             Cover plate / {String(active + 1).padStart(2, "0")}
           </span>
           <span className="flex items-center gap-3">
-            <span>{category?.short} / 024</span>
+            <span>{category?.short ?? "FILE"} / RECEIPT</span>
             <button
               type="button"
               onClick={() => setLightbox(true)}

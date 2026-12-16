@@ -25,7 +25,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <Hero mod={featured} />
+      <Hero mod={featured} total={mods.length} />
       <Ticker mods={mods} />
       <FeaturedDrops mods={mods} />
       <CategoryIndex categoryCounts={categoryCounts} mods={mods} />

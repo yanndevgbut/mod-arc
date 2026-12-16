@@ -24,7 +24,6 @@ import {
 import {
   getRelatedMods,
   getMod,
-  getMods,
 } from "@/data/mods";
 import {
   demoHash,
@@ -225,7 +224,7 @@ export default async function ModPage({
                 <span className="font-mono text-[8px] uppercase leading-4 tracking-[0.12em] text-steel">
                   {formatSize(mod.sizeMB)} / v{mod.version}
                   <br />
-                  Plain-text demo manifest
+                  Plain-text manifest
                 </span>
               </div>
 
@@ -265,7 +264,7 @@ export default async function ModPage({
           </span>
           <span className="flex items-center gap-2">
             <Sparkles className="size-3.5 text-lime" strokeWidth={1.5} />
-            Demo dataset / fictional build
+            Archive build
           </span>
         </div>
       </div>
@@ -413,11 +412,11 @@ export default async function ModPage({
 
               <div className="mt-3 border border-line bg-ink p-4">
                 <p className="font-mono text-[8px] uppercase tracking-[0.13em] text-steel">
-                  A note on the demo
+                  About this download
                 </p>
                 <p className="mt-2 text-xs leading-5 text-steel/80">
-                  MOD/ARC is a frontend demo. The download returns a plain-text manifest that
-                  describes this fictional build — no game files are hosted here.
+                  Files are hosted externally. This button downloads a plain-text manifest
+                  that describes the build, its hash, and its version history.
                 </p>
                 <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3">
                   <PlatformChips platforms={mod.platforms} />

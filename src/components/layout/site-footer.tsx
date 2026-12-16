@@ -90,7 +90,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-8 flex flex-col gap-4 border-t border-line pt-6 font-mono text-[9px] uppercase leading-5 tracking-[0.12em] text-steel/70 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 MOD/ARC. Frontend demo — all catalog entries are fictional.</p>
+          <p>© 2026 MOD/ARC. Curated archive of mods, patches, and tools.</p>
           <p className="flex items-center gap-3">
             <span className="size-1.5 bg-lime" aria-hidden />
             Built for the archive

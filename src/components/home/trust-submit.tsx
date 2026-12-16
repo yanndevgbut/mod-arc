@@ -64,7 +64,7 @@ export function TrustSubmit() {
             </div>
 
             <p className="mt-5 font-mono text-[9px] uppercase tracking-[0.13em] text-ink/45">
-              Demo dataset / figures describe the sample archive
+              Archive figures / updated with the catalog
             </p>
           </Reveal>
 

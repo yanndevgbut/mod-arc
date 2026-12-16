@@ -102,7 +102,7 @@ export function CategoryIndex({
         </Stagger>
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 font-mono text-[9px] uppercase tracking-[0.13em] text-ink/50">
-          <span>24 files / 6 shelves / one archive</span>
+          <span>{mods.length} files / {categories.length} shelves / one archive</span>
           <span>Curated, not crawled</span>
         </div>
       </div>

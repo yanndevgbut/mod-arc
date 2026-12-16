@@ -104,7 +104,7 @@ export function TrendingList({ trending }: { trending: Mod[] }) {
         </div>
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 font-mono text-[9px] uppercase tracking-[0.13em] text-ink/50">
-          <span>Ranked by downloads / demo dataset</span>
+          <span>Ranked by downloads / live archive</span>
           <Link
             href="/browse?sort=downloads"
             className="group inline-flex items-center gap-2 text-ink transition-colors hover:text-signal"

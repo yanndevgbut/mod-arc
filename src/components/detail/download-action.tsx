@@ -23,7 +23,7 @@ export function DownloadAction({
     <a
       href={`/api/manifest/${mod.slug}`}
       download={`modarc-${mod.slug}-v${mod.version}.txt`}
-      onClick={() => toast("Demo manifest downloaded")}
+      onClick={() => toast("Manifest downloaded")}
       className={cn(buttonStyles({ variant: "primary", size }), className)}
     >
       {label}

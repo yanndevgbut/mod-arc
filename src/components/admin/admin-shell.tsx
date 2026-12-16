@@ -56,7 +56,7 @@ export function AdminShell({
             </Link>
             <span className="flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.14em] text-lime">
               <StatusDot />
-              Demo
+              Live
             </span>
           </div>
 
@@ -146,7 +146,7 @@ export function AdminShell({
         </main>
 
         <footer className="border-t border-line px-5 py-4 font-mono text-[8px] uppercase tracking-[0.13em] text-steel/60 sm:px-8">
-          MOD/ARC admin / frontend demo / no account system, no backend
+          MOD/ARC admin / Supabase + RLS / live archive
         </footer>
       </div>
     </div>

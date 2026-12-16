@@ -25,7 +25,7 @@ export function DownloadPanel({ mod }: { mod: Mod }) {
           <StatusDot className="animate-soft-pulse" />
           File receipt
         </span>
-        <span>001 / 024</span>
+        <span>FILE RECEIPT</span>
       </div>
 
       <div className="p-4">
@@ -46,7 +46,7 @@ export function DownloadPanel({ mod }: { mod: Mod }) {
 
         <DownloadAction mod={mod} className="mt-5 w-full justify-between" />
         <p className="mt-2 font-mono text-[8px] uppercase leading-4 tracking-[0.11em] text-steel/60">
-          Demo download / a plain-text manifest, not a game file
+          Plain-text manifest, not the build itself
         </p>
 
         <dl className="mt-5 grid grid-cols-2 gap-px border border-line bg-line">

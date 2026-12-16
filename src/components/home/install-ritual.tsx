@@ -94,7 +94,7 @@ function FileReceipt({ stage, featured }: { stage: number; featured: Mod | null 
           <StatusDot className="animate-soft-pulse" />
           File receipt
         </span>
-        <span>#001 / 024</span>
+        <span>FILE RECEIPT</span>
       </div>
 
       <div className="mt-4 flex gap-4">

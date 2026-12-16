@@ -21,12 +21,12 @@ const NAV = [
   { label: "Collections", href: "/#collections" },
 ];
 
-const MOBILE_LINKS = [
-  { label: "Archive", href: "/browse", meta: "24 files" },
-  { label: "Categories", href: "/#categories", meta: "06 groups" },
-  { label: "How it checks", href: "/#ritual", meta: "03 steps" },
-  { label: "Collections", href: "/#collections", meta: "03 stacks" },
-  { label: "Submit a build", href: "/#submit", meta: "Open call" },
+const MOBILE_LINKS_BASE = [
+  { label: "Archive", href: "/browse" },
+  { label: "Categories", href: "/#categories" },
+  { label: "How it checks", href: "/#ritual" },
+  { label: "Collections", href: "/#collections" },
+  { label: "Submit a build", href: "/#submit" },
 ];
 
 export function SiteHeader({
@@ -40,6 +40,20 @@ export function SiteHeader({
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  const mobileLinks = MOBILE_LINKS_BASE.map((item) => ({
+    ...item,
+    meta:
+      item.href === "/browse"
+        ? `${mods.length} files`
+        : item.href === "/#categories"
+          ? "06 shelves"
+          : item.href === "/#collections"
+            ? `${String(collections.length).padStart(2, "0")} stacks`
+            : item.href === "/#ritual"
+              ? "03 steps"
+              : "Open call",
+  }));
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -153,7 +167,7 @@ export function SiteHeader({
                   </div>
 
                   <nav className="mt-14 flex flex-col border-t border-line" aria-label="Mobile navigation">
-                    {MOBILE_LINKS.map((item, index) => (
+                    {mobileLinks.map((item, index) => (
                       <Link
                         key={item.href}
                         href={item.href}
@@ -200,7 +214,7 @@ export function SiteHeader({
                       hello@modarc.example
                     </a>
                     <p className="font-mono text-[9px] uppercase leading-5 tracking-[0.12em] text-steel/60">
-                      MOD/ARC is a frontend demo. Every file and figure is fictional.
+                      MOD/ARC keeps a curated archive of mods, patches, and tools.
                     </p>
                   </div>
                 </Dialog.Content>

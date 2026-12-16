@@ -193,7 +193,7 @@ function CatalogResults({
       )}
 
       <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4 font-mono text-[9px] uppercase tracking-[0.13em] text-steel">
-        <span>End of the current index / demo dataset</span>
+        <span>End of the current index</span>
         <Link href="/#submit" className="text-lime transition-colors hover:text-signal">
           Submit a build →
         </Link>
@@ -362,10 +362,10 @@ export function BrowseClient({
                 </div>
                 <div className="mt-3 flex items-end justify-between gap-4">
                   <span className="font-display text-4xl font-semibold leading-none tracking-[-0.04em] text-fog">
-                    24
+                    {mods.length}
                   </span>
                   <span className="font-mono text-[8px] uppercase leading-4 tracking-[0.12em] text-steel">
-                    Demo files
+                    Live files
                     <br />
                     every hash checked
                   </span>

@@ -1,10 +1,4 @@
-export type CategoryId =
-  | "game-mods"
-  | "app-mods"
-  | "tools"
-  | "emulators"
-  | "texture-packs"
-  | "save-editors";
+export type CategoryId = string;
 
 export type Platform =
   | "Windows"
@@ -54,11 +48,19 @@ export type Mod = {
 };
 
 export type Category = {
-  id: CategoryId;
+  id: string;
   label: string;
   short: string;
   description: string;
   icon: "gamepad" | "smartphone" | "wrench" | "disc" | "image" | "save";
+};
+
+export type Profile = {
+  id: string;
+  email: string;
+  role: "admin" | "member";
+  banned: boolean;
+  createdAt: string;
 };
 
 export type Collection = {
@@ -92,7 +94,16 @@ export type AdminReport = {
 
 export type AdminActivity = {
   id: string;
-  kind: "upload" | "approve" | "reject" | "report" | "hide" | "publish";
+  kind:
+    | "upload"
+    | "approve"
+    | "reject"
+    | "report"
+    | "hide"
+    | "publish"
+    | "user"
+    | "category"
+    | "settings";
   message: string;
   meta: string;
   at: string;

@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -11,7 +13,7 @@ import {
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/reveal";
 import { CoverArt } from "@/components/ui/cover-art";
-import { categories } from "@/data/categories";
+import { useCategories } from "@/components/providers/categories-provider";
 import type { Category, Mod } from "@/lib/types";
 
 const ICONS = {
@@ -30,6 +32,8 @@ export function CategoryIndex({
   categoryCounts: Record<string, number>;
   mods: Mod[];
 }) {
+  const categories = useCategories();
+
   return (
     <section id="categories" className="section relative overflow-hidden bg-paper text-ink">
       <div className="pointer-events-none absolute inset-0 grid-lines-light opacity-50" aria-hidden />
@@ -37,7 +41,7 @@ export function CategoryIndex({
         <Reveal>
           <SectionHeading
             index="02"
-            eyebrow="INDEX / SIX SHELVES"
+            eyebrow="INDEX / EVERY SHELF"
             title="Browse by category"
             description="Every file sits on one shelf. Pick the kind of change you want to make, then narrow it down by platform."
             tone="light"

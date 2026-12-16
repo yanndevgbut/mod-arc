@@ -5,6 +5,8 @@ import {
   JetBrains_Mono,
 } from "next/font/google";
 import { Providers } from "@/components/providers";
+import { CategoriesProvider } from "@/components/providers/categories-provider";
+import { getCategories } from "@/data/category-queries";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -71,11 +73,13 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const categories = await getCategories();
+
   return (
     <html
       lang="en"
@@ -88,7 +92,9 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <Providers>{children}</Providers>
+        <Providers>
+          <CategoriesProvider categories={categories}>{children}</CategoriesProvider>
+        </Providers>
       </body>
     </html>
   );

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { AdminShell } from "@/components/admin/admin-shell";
-import { getMods, hasSupabaseEnv } from "@/data/mods";
-import { createClient } from "@/lib/supabase/server";
+import { getAdminCounts } from "@/data/admin";
+import { getCurrentProfile } from "@/lib/auth-server";
 
 export const metadata: Metadata = {
   title: {
@@ -19,23 +20,21 @@ export default async function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const mods = await getMods();
-  let email = "unknown";
+  const profile = await getCurrentProfile();
 
-  if (hasSupabaseEnv()) {
-    try {
-      const supabase = await createClient();
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-      email = user?.email ?? "unknown";
-    } catch {
-      // Not signed in — proxy already redirected.
-    }
+  if (!profile || profile.role !== "admin" || profile.banned) {
+    redirect("/login?next=/admin");
   }
 
+  const counts = await getAdminCounts();
+
   return (
-    <AdminShell fileCount={mods.length} email={email}>
+    <AdminShell
+      fileCount={counts.files}
+      userCount={counts.users}
+      categoryCount={counts.categories}
+      email={profile.email}
+    >
       {children}
     </AdminShell>
   );

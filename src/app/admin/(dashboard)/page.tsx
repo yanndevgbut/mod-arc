@@ -15,7 +15,8 @@ import {
   getTopFiles,
   storage,
 } from "@/data/admin";
-import { getCategory } from "@/data/categories";
+import { findCategory } from "@/data/categories";
+import { getCategories } from "@/data/category-queries";
 import { CategoryBars, Sparkline } from "@/components/admin/charts";
 import { MiniStat, SectionTitle, StatCard } from "@/components/admin/stat-card";
 import { StatusDot } from "@/components/ui/badge";
@@ -33,10 +34,13 @@ const ACTIVITY_TONE = {
   report: "text-signal",
   hide: "text-steel",
   publish: "text-lime",
+  user: "text-signal",
+  category: "text-lime",
+  settings: "text-signal",
 } as const;
 
 export default async function AdminOverviewPage() {
-  const [stats, trend, categoryShare, submissions, reports, activity, topFiles, platformShare] =
+  const [stats, trend, categoryShare, submissions, reports, activity, topFiles, platformShare, categories] =
     await Promise.all([
       getAdminStats(),
       getDownloadTrend(),
@@ -46,6 +50,7 @@ export default async function AdminOverviewPage() {
       getActivity(),
       getTopFiles(5),
       getPlatformShare(),
+      getCategories(),
     ]);
 
   const lastWeek = trend[trend.length - 1];
@@ -89,7 +94,7 @@ export default async function AdminOverviewPage() {
         <StatCard
           label="Live files"
           value={String(stats.files).padStart(2, "0")}
-          detail="Published across six shelves"
+          detail="Published across every shelf"
           tone="lime"
         />
         <StatCard
@@ -219,7 +224,7 @@ export default async function AdminOverviewPage() {
                 />
               </div>
               <p className="mt-2 font-mono text-[8px] uppercase tracking-[0.12em] text-steel/60">
-                {storage.usedGB} GB of {storage.quotaGB} GB demo quota
+                {storage.usedGB} GB of {storage.quotaGB} GB reserved quota
               </p>
             </div>
           </div>
@@ -241,7 +246,7 @@ export default async function AdminOverviewPage() {
                       {mod.title}
                     </span>
                     <span className="mt-1 block font-mono text-[8px] uppercase tracking-[0.12em] text-steel/60">
-                      {getCategory(mod.category)?.label} / {mod.creator}
+                      {findCategory(categories, mod.category)?.label} / {mod.creator}
                     </span>
                   </span>
                   <span className="shrink-0 font-mono text-[9px] text-steel">

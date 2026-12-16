@@ -5,7 +5,8 @@ import { ArrowUpDown, Eye, EyeOff, Search, Sparkles, X } from "lucide-react";
 import { useToast } from "@/components/providers";
 import { CoverArt } from "@/components/ui/cover-art";
 import { buttonStyles } from "@/components/ui/button";
-import { categories, getCategory } from "@/data/categories";
+import { useCategories } from "@/components/providers/categories-provider";
+import { findCategory } from "@/data/categories";
 import { setModFeatured, setModStatus, updateMod } from "@/app/admin/(dashboard)/actions";
 import type { Mod } from "@/lib/types";
 import { cn, formatDate, formatDownloads, formatSize } from "@/lib/utils";
@@ -25,6 +26,7 @@ type SortValue = (typeof SORTS)[number]["value"];
 
 export function FilesTable({ mods }: { mods: Mod[] }) {
   const toast = useToast();
+  const categories = useCategories();
   const [, startTransition] = useTransition();
   const [rows, setRows] = useState<Row[]>(() =>
     mods.map((mod) => ({ ...mod, status: mod.status ?? "published" })),
@@ -233,7 +235,7 @@ export function FilesTable({ mods }: { mods: Mod[] }) {
       ) : (
         <ul className="mt-5 grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
           {filtered.map((row) => {
-            const category = getCategory(row.category);
+            const category = findCategory(categories, row.category);
             return (
               <li
                 key={row.slug}

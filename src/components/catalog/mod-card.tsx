@@ -7,7 +7,7 @@ import { ArrowUpDown, ArrowUpRight, Download } from "lucide-react";
 import { CoverArt } from "@/components/ui/cover-art";
 import { Badge } from "@/components/ui/badge";
 import { PlatformChips } from "@/components/ui/platform-chips";
-import { getCategory } from "@/data/categories";
+import { useCategory } from "@/components/providers/categories-provider";
 import type { Mod } from "@/lib/types";
 import { cn, formatDownloads, formatSize } from "@/lib/utils";
 
@@ -33,7 +33,7 @@ export function ModCard({
   view?: "grid" | "list";
   wide?: boolean;
 }) {
-  const category = getCategory(mod.category);
+  const category = useCategory(mod.category);
   const ref = useRef<HTMLElement>(null);
 
   function handleMove(event: React.PointerEvent<HTMLElement>) {

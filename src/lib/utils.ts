@@ -59,8 +59,8 @@ export function getInitials(value: string) {
 }
 
 /**
- * Deterministic demo hash. Not cryptographic — every entry in this build is
- * fictional and the hash exists so the interface can show a real-looking value.
+ * Deterministic archive fingerprint. Not cryptographic: it gives each build a
+ * stable, readable digest in the interface and the manifest.
  */
 export function demoHash(input: string) {
   let h1 = 0x811c9dc5;
@@ -87,4 +87,21 @@ export function demoHash(input: string) {
 
 export function clamp(value: number, min: number, max: number) {
   return Math.min(Math.max(value, min), max);
+}
+
+/** Only allow same-origin relative paths as post-login destinations. */
+export function safeNext(value: string | null | undefined, fallback = "/") {
+  if (!value) return fallback;
+  if (!value.startsWith("/") || value.startsWith("//")) return fallback;
+  return value;
+}
+
+export function slugify(value: string) {
+  return value
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 64);
 }

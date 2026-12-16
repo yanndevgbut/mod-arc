@@ -1,5 +1,7 @@
-import { getCategory } from "@/data/categories";
+import { findCategory } from "@/data/categories";
+import { getCategories } from "@/data/category-queries";
 import { getMod } from "@/data/mods";
+import { getCurrentUser } from "@/lib/auth-server";
 import { demoHash, formatDate, formatSize } from "@/lib/utils";
 
 export async function GET(
@@ -7,7 +9,16 @@ export async function GET(
   { params }: { params: Promise<{ slug: string }> },
 ) {
   const { slug } = await params;
-  const mod = await getMod(slug);
+  const user = await getCurrentUser();
+
+  if (!user) {
+    return new Response("Sign in to download this manifest.\n", {
+      status: 401,
+      headers: { "Content-Type": "text/plain; charset=utf-8" },
+    });
+  }
+
+  const [mod, categories] = await Promise.all([getMod(slug), getCategories()]);
 
   if (!mod) {
     return new Response("File not found in this archive.\n", {
@@ -16,7 +27,7 @@ export async function GET(
     });
   }
 
-  const category = getCategory(mod.category);
+  const category = findCategory(categories, mod.category);
   const hash = demoHash(`${mod.slug}:${mod.version}`);
   const divider = "=".repeat(64);
 

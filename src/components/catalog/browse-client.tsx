@@ -16,7 +16,7 @@ import {
 import { ModCard } from "@/components/catalog/mod-card";
 import { Badge } from "@/components/ui/badge";
 import { buttonStyles } from "@/components/ui/button";
-import { categories } from "@/data/categories";
+import { useCategories } from "@/components/providers/categories-provider";
 import type { Collection, Mod, Platform } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -211,6 +211,7 @@ export function BrowseClient({
   categoryCounts: Record<string, number>;
   collections: Collection[];
 }) {
+  const categories = useCategories();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();

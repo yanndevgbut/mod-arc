@@ -1,12 +1,25 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
-import { getMods, getCategoryCounts, isMissingTable, hasSupabaseEnv, toMod, type ModRow } from "@/data/mods";
-import { categories, PLATFORMS } from "@/data/categories";
-import type { AdminActivity, AdminReport, AdminSubmission, SubmissionStatus } from "@/lib/types";
+import {
+  getMods,
+  hasSupabaseEnv,
+  isMissingTable,
+  toMod,
+  type ModRow,
+} from "@/data/mods";
+import { getCategories } from "@/data/category-queries";
+import { PLATFORMS } from "@/data/categories";
+import type {
+  AdminActivity,
+  AdminReport,
+  AdminSubmission,
+  Profile,
+  SubmissionStatus,
+} from "@/lib/types";
 
 export const ADMIN_TAG = "admin";
 
-/** Demo storage meter. Swap for a real bucket size when files are stored. */
+/** Placeholder storage meter until builds are hosted in a bucket. */
 export const storage = { usedGB: 0, quotaGB: 40 };
 
 export async function getAdminStats() {
@@ -33,6 +46,27 @@ export async function getAdminStats() {
     reviewing,
     openReports,
   };
+}
+
+/** Sidebar counters. Kept cheap: two head-only count queries. */
+export async function getAdminCounts() {
+  if (!hasSupabaseEnv()) return { files: 0, users: 0, categories: 0 };
+
+  try {
+    const supabase = await createClient();
+    const [files, users, categories] = await Promise.all([
+      supabase.from("mods").select("slug", { count: "exact", head: true }),
+      supabase.from("profiles").select("id", { count: "exact", head: true }),
+      supabase.from("categories").select("id", { count: "exact", head: true }),
+    ]);
+    return {
+      files: files.count ?? 0,
+      users: users.count ?? 0,
+      categories: categories.count ?? 0,
+    };
+  } catch {
+    return { files: 0, users: 0, categories: 0 };
+  }
 }
 
 /** Weekly downloads for the last 12 weeks, newest last. */
@@ -63,7 +97,7 @@ export async function getDownloadTrend() {
 }
 
 export async function getCategoryShare() {
-  const [counts, mods] = await Promise.all([getCategoryCounts(), getMods()]);
+  const [categories, mods] = await Promise.all([getCategories(), getMods()]);
   return categories
     .map((category) => {
       const shelf = mods.filter((mod) => mod.category === category.id);
@@ -71,7 +105,7 @@ export async function getCategoryShare() {
         id: category.id,
         label: category.label,
         short: category.short,
-        files: counts[category.id] ?? shelf.length,
+        files: shelf.length,
         downloads: shelf.reduce((sum, mod) => sum + mod.downloads, 0),
       };
     })
@@ -171,4 +205,41 @@ export async function getFilesForAdmin() {
     throw new Error(`getFilesForAdmin: ${error.message}`);
   }
   return ((data ?? []) as ModRow[]).map(toMod);
+}
+
+/** Every profile, for the users screen. Admin RLS allows the full list. */
+export async function getProfiles(): Promise<Profile[]> {
+  if (!hasSupabaseEnv()) return [];
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("profiles")
+    .select("id, email, role, banned, created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    if (isMissingTable(error)) return [];
+    throw new Error(`getProfiles: ${error.message}`);
+  }
+
+  return (data ?? []).map((row) => ({
+    id: row.id,
+    email: row.email,
+    role: row.role === "admin" ? "admin" : "member",
+    banned: Boolean(row.banned),
+    createdAt: String(row.created_at).slice(0, 10),
+  }));
+}
+
+export type SiteSettings = Record<string, string>;
+
+/** Settings as a key/value map. */
+export async function getSettings(): Promise<SiteSettings> {
+  if (!hasSupabaseEnv()) return {};
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("settings").select("key, value");
+  if (error) {
+    if (isMissingTable(error)) return {};
+    throw new Error(`getSettings: ${error.message}`);
+  }
+  return Object.fromEntries((data ?? []).map((row) => [row.key, row.value]));
 }

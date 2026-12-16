@@ -2,9 +2,11 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, SearchX } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { buttonStyles } from "@/components/ui/button";
-import { categories } from "@/data/categories";
+import { getCategories } from "@/data/category-queries";
 
-export default function NotFound() {
+export default async function NotFound() {
+  const categories = await getCategories();
+
   return (
     <section className="relative overflow-hidden border-b border-line">
       <div
@@ -48,7 +50,7 @@ export default function NotFound() {
             <div className="border border-line bg-ink-2 p-4">
               <p className="flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.14em] text-steel">
                 <SearchX className="size-3.5 text-signal" strokeWidth={1.5} />
-                Try one of six shelves
+                Try one of {categories.length} shelves
               </p>
               <ul className="mt-3 border-t border-line">
                 {categories.map((category) => (

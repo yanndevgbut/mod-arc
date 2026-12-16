@@ -13,12 +13,12 @@ import { CoverArt } from "@/components/ui/cover-art";
 import { StatusDot } from "@/components/ui/badge";
 import type { Mod } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import { getCategory } from "@/data/categories";
+import { useCategory } from "@/components/providers/categories-provider";
 
 const VARIANTS = [0, 1, 2, 3];
 
 export function Gallery({ mod }: { mod: Mod }) {
-  const category = getCategory(mod.category);
+  const category = useCategory(mod.category);
   const [active, setActive] = useState(0);
   const [lightbox, setLightbox] = useState(false);
 

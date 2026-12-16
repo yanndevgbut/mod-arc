@@ -12,7 +12,7 @@ import {
   Search,
   X,
 } from "lucide-react";
-import { categories } from "@/data/categories";
+import { useCategories } from "@/components/providers/categories-provider";
 import type { Collection, Mod } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -61,6 +61,7 @@ export function SearchDialog({
   collections: Collection[];
 }) {
   const router = useRouter();
+  const categories = useCategories();
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -93,7 +94,7 @@ export function SearchDialog({
       })),
       ...PAGES,
     ],
-    [collections, mods],
+    [collections, categories, mods],
   );
 
   const results = useMemo(() => {
@@ -126,7 +127,7 @@ export function SearchDialog({
       .sort((a, b) => b.score - a.score)
       .slice(0, 9)
       .map((entry) => entry.item);
-  }, [allItems, mods, query]);
+  }, [allItems, categories, mods, query]);
 
   function handleOpenChange(next: boolean) {
     if (!next) {

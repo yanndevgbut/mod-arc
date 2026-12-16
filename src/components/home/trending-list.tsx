@@ -6,12 +6,14 @@ import { motion, useMotionValue, useSpring } from "motion/react";
 import { ArrowUpRight, Download } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { CoverArt } from "@/components/ui/cover-art";
-import { getCategory } from "@/data/categories";
+import { useCategories } from "@/components/providers/categories-provider";
+import { findCategory } from "@/data/categories";
 import type { Mod } from "@/lib/types";
 import { cn, formatDownloads, formatSize } from "@/lib/utils";
 import { useHydratedReducedMotion } from "@/lib/use-hydrated-reduced-motion";
 
 export function TrendingList({ trending }: { trending: Mod[] }) {
+  const categories = useCategories();
   const [active, setActive] = useState<Mod | null>(null);
   const reduced = useHydratedReducedMotion();
   const mouseX = useMotionValue(0);
@@ -43,7 +45,7 @@ export function TrendingList({ trending }: { trending: Mod[] }) {
           onPointerMove={handleMove}
         >
           {trending.map((mod, index) => {
-            const category = getCategory(mod.category);
+            const category = findCategory(categories, mod.category);
             return (
               <Link
                 key={mod.slug}
@@ -132,7 +134,7 @@ export function TrendingList({ trending }: { trending: Mod[] }) {
             <>
               <CoverArt
                 title={active.title}
-                category={getCategory(active.category)?.label ?? "File"}
+                category={findCategory(categories, active.category)?.label ?? "File"}
                 seed={active.cover.seed}
                 pattern={active.cover.pattern}
                 palette={active.cover.palette}
@@ -142,7 +144,7 @@ export function TrendingList({ trending }: { trending: Mod[] }) {
               />
               <div className="px-1 pt-2 pb-1">
                 <p className="font-mono text-[8px] uppercase tracking-[0.14em] text-lime">
-                  {getCategory(active.category)?.label}
+                  {findCategory(categories, active.category)?.label}
                 </p>
                 <p className="mt-1 truncate font-display text-lg font-semibold uppercase tracking-[-0.02em]">
                   {active.title}

@@ -4,13 +4,15 @@ import * as Dialog from "@radix-ui/react-dialog";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, LogIn, LogOut, Menu, X } from "lucide-react";
 import { buttonStyles } from "@/components/ui/button";
 import { Wordmark } from "@/components/ui/wordmark";
 import {
   SearchDialog,
   SearchShortcutButton,
 } from "@/components/layout/search-dialog";
+import { useCategories } from "@/components/providers/categories-provider";
+import { useAuthGate } from "@/components/auth/auth-gate";
 import type { Collection, Mod } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -37,6 +39,8 @@ export function SiteHeader({
   collections: Collection[];
 }) {
   const pathname = usePathname();
+  const categories = useCategories();
+  const { user, checked, openAuth, signOut } = useAuthGate();
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -47,7 +51,7 @@ export function SiteHeader({
       item.href === "/browse"
         ? `${mods.length} files`
         : item.href === "/#categories"
-          ? "06 shelves"
+          ? `${String(categories.length).padStart(2, "0")} shelves`
           : item.href === "/#collections"
             ? `${String(collections.length).padStart(2, "0")} stacks`
             : item.href === "/#ritual"
@@ -128,6 +132,28 @@ export function SiteHeader({
               <SearchShortcutButton onClick={() => setSearchOpen(true)} compact />
             </span>
 
+            {checked &&
+              (user ? (
+                <button
+                  type="button"
+                  onClick={() => void signOut()}
+                  title={user.email}
+                  className="hidden h-9 items-center gap-2 border border-line px-3 font-mono text-[9px] uppercase tracking-[0.12em] text-steel transition-colors hover:border-signal/50 hover:text-signal sm:inline-flex"
+                >
+                  <LogOut className="size-3" strokeWidth={1.75} />
+                  Sign out
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={openAuth}
+                  className="hidden h-9 items-center gap-2 border border-line px-3 font-mono text-[9px] uppercase tracking-[0.12em] text-fog transition-colors hover:border-lime hover:text-lime sm:inline-flex"
+                >
+                  <LogIn className="size-3" strokeWidth={1.75} />
+                  Sign in
+                </button>
+              ))}
+
             <Link
               href="/browse"
               className={buttonStyles({ variant: "primary", size: "sm", className: "hidden sm:inline-flex" })}
@@ -196,6 +222,32 @@ export function SiteHeader({
                   </nav>
 
                   <div className="mt-auto flex flex-col gap-4 pt-10">
+                    {checked && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setMenuOpen(false);
+                          if (user) {
+                            void signOut();
+                          } else {
+                            window.setTimeout(openAuth, 120);
+                          }
+                        }}
+                        className="flex h-12 items-center justify-between border border-line px-4 font-mono text-[10px] uppercase tracking-[0.14em] text-fog transition-colors hover:border-lime hover:text-lime"
+                      >
+                        <span className="flex items-center gap-2">
+                          {user ? (
+                            <LogOut className="size-3.5" strokeWidth={1.75} />
+                          ) : (
+                            <LogIn className="size-3.5" strokeWidth={1.75} />
+                          )}
+                          {user ? "Sign out" : "Sign in / Create account"}
+                        </span>
+                        <span className="max-w-[45%] truncate text-[8px] tracking-[0.1em] text-steel">
+                          {user?.email ?? "Members"}
+                        </span>
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={() => {

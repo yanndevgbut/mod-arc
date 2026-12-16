@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -18,13 +18,15 @@ import { DownloadPanel, MobileDownloadBar } from "@/components/detail/download-p
 import { DownloadAction } from "@/components/detail/download-action";
 import { Changelog } from "@/components/detail/changelog";
 import {
-  categories,
-  getCategory,
+  findCategory,
 } from "@/data/categories";
+import { getCategories } from "@/data/category-queries";
 import {
   getRelatedMods,
   getMod,
+  hasSupabaseEnv,
 } from "@/data/mods";
+import { getCurrentUser } from "@/lib/auth-server";
 import {
   demoHash,
   formatDate,
@@ -47,13 +49,13 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const mod = await getMod(slug);
+  const [mod, categories] = await Promise.all([getMod(slug), getCategories()]);
 
   if (!mod) {
     return { title: "File not found" };
   }
 
-  const category = getCategory(mod.category);
+  const category = findCategory(categories, mod.category);
 
   return {
     title: `${mod.title} — ${mod.creator}`,
@@ -89,13 +91,20 @@ export default async function ModPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const mod = await getMod(slug);
+  const [mod, categories] = await Promise.all([getMod(slug), getCategories()]);
 
   if (!mod) {
     notFound();
   }
 
-  const category = getCategory(mod.category);
+  if (hasSupabaseEnv()) {
+    const user = await getCurrentUser();
+    if (!user) {
+      redirect(`/login?next=${encodeURIComponent(`/mod/${slug}`)}`);
+    }
+  }
+
+  const category = findCategory(categories, mod.category);
   const related = await getRelatedMods(mod, 3);
   const hash = demoHash(`${mod.slug}:${mod.version}`);
   const latest = mod.versions[0];

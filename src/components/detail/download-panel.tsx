@@ -4,7 +4,7 @@ import { FileCheck2, Fingerprint, ShieldCheck } from "lucide-react";
 import { Badge, StatusDot } from "@/components/ui/badge";
 import { CopyButton } from "@/components/ui/copy-button";
 import { PlatformChips } from "@/components/ui/platform-chips";
-import { getCategory } from "@/data/categories";
+import { useCategory } from "@/components/providers/categories-provider";
 import type { Mod } from "@/lib/types";
 import {
   demoHash,
@@ -16,7 +16,7 @@ import { DownloadAction } from "@/components/detail/download-action";
 
 export function DownloadPanel({ mod }: { mod: Mod }) {
   const hash = demoHash(`${mod.slug}:${mod.version}`);
-  const category = getCategory(mod.category);
+  const category = useCategory(mod.category);
 
   return (
     <div className="border border-line bg-ink-2">
@@ -46,7 +46,9 @@ export function DownloadPanel({ mod }: { mod: Mod }) {
 
         <DownloadAction mod={mod} className="mt-5 w-full justify-between" />
         <p className="mt-2 font-mono text-[8px] uppercase leading-4 tracking-[0.11em] text-steel/60">
-          Plain-text manifest, not the build itself
+          {mod.downloadUrl
+            ? "Opens the external host in a new tab"
+            : "Plain-text manifest, not the build itself"}
         </p>
 
         <dl className="mt-5 grid grid-cols-2 gap-px border border-line bg-line">

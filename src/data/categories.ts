@@ -1,10 +1,10 @@
-import type { Category, CategoryId, Platform } from "@/lib/types";
+import type { Category, Platform } from "@/lib/types";
 
 /**
- * Static taxonomy. Categories are a fixed vocabulary of the archive, so they
- * live in code (safe for client components) instead of the database.
+ * Fallback taxonomy. Used before the database is seeded and whenever the
+ * categories table is unreachable, so the site always has shelves to show.
  */
-export const categories: Category[] = [
+export const DEFAULT_CATEGORIES: Category[] = [
   {
     id: "game-mods",
     label: "Game Mods",
@@ -57,10 +57,17 @@ export const PLATFORMS: Platform[] = [
   "Steam Deck",
 ];
 
-export function getCategory(id: string) {
-  return categories.find((category) => category.id === id);
-}
+export const CATEGORY_ICONS = [
+  "gamepad",
+  "smartphone",
+  "wrench",
+  "disc",
+  "image",
+  "save",
+] as const;
 
-export function isCategoryId(id: string): id is CategoryId {
-  return categories.some((category) => category.id === id);
+/** Pure lookup shared by server and client code. */
+export function findCategory(list: Category[], id: string | undefined) {
+  if (!id) return undefined;
+  return list.find((category) => category.id === id);
 }

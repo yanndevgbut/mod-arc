@@ -15,7 +15,7 @@ import { Magnetic } from "@/components/ui/magnetic";
 import { buttonStyles } from "@/components/ui/button";
 import { Badge, StatusDot } from "@/components/ui/badge";
 import { PlatformChips } from "@/components/ui/platform-chips";
-import { getCategory } from "@/data/categories";
+import { useCategory, useCategories } from "@/components/providers/categories-provider";
 import type { Mod } from "@/lib/types";
 import { cn, formatDate, formatSize } from "@/lib/utils";
 import { useHydratedReducedMotion } from "@/lib/use-hydrated-reduced-motion";
@@ -87,7 +87,8 @@ function TicketScan({ reduced }: { reduced: boolean }) {
 export function Hero({ mod, total }: { mod: Mod | null; total: number }) {
   const glowRef = useRef<HTMLDivElement>(null);
   const reduced = useHydratedReducedMotion();
-  const category = mod ? getCategory(mod.category) : undefined;
+  const categories = useCategories();
+  const category = useCategory(mod?.category);
 
   if (!mod) {
     return (
@@ -244,7 +245,7 @@ export function Hero({ mod, total }: { mod: Mod | null; total: number }) {
               >
                 <span>{total} files</span>
                 <span className="hidden size-0.5 rounded-full bg-steel/60 sm:block" aria-hidden />
-                <span>6 categories</span>
+                <span>{categories.length} categories</span>
                 <span className="hidden size-0.5 rounded-full bg-steel/60 sm:block" aria-hidden />
                 <span className="flex items-center gap-2 text-fog">
                   <StatusDot />

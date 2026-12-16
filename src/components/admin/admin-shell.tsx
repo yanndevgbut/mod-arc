@@ -8,7 +8,11 @@ import {
   Inbox,
   LayoutDashboard,
   LogOut,
+  Plus,
+  Settings2,
   ShieldCheck,
+  Tags,
+  Users,
 } from "lucide-react";
 import { StatusDot } from "@/components/ui/badge";
 import { createClient } from "@/lib/supabase/client";
@@ -18,10 +22,14 @@ import { cn } from "@/lib/utils";
 export function AdminShell({
   children,
   fileCount,
+  userCount,
+  categoryCount,
   email,
 }: {
   children: React.ReactNode;
   fileCount: number;
+  userCount: number;
+  categoryCount: number;
   email: string;
 }) {
   const pathname = usePathname();
@@ -29,7 +37,10 @@ export function AdminShell({
   const NAV = [
     { label: "Overview", href: "/admin", icon: LayoutDashboard, meta: "Live" },
     { label: "Files", href: "/admin/files", icon: FolderArchive, meta: String(fileCount) },
+    { label: "Categories", href: "/admin/categories", icon: Tags, meta: String(categoryCount) },
+    { label: "Users", href: "/admin/users", icon: Users, meta: String(userCount) },
     { label: "Submissions", href: "/admin/submissions", icon: Inbox, meta: "Soon" },
+    { label: "Settings", href: "/admin/settings", icon: Settings2, meta: "Site" },
   ];
   const current = NAV.find((item) =>
     item.href === "/admin" ? pathname === "/admin" : pathname.startsWith(item.href),
@@ -37,7 +48,7 @@ export function AdminShell({
 
   async function signOut() {
     await createClient().auth.signOut();
-    router.push("/admin/login");
+    router.push("/login");
     router.refresh();
   }
 
@@ -130,7 +141,14 @@ export function AdminShell({
             </span>
           </div>
           <div className="flex items-center gap-3 font-mono text-[8px] uppercase tracking-[0.13em] text-steel">
-            <span className="hidden sm:inline">As of 15 Dec 2026</span>
+            <span className="hidden sm:inline">Supabase / live</span>
+            <Link
+              href="/admin/files/new"
+              className="inline-flex items-center gap-1.5 border border-lime bg-lime px-2.5 py-1.5 text-ink transition-colors hover:border-fog hover:bg-fog"
+            >
+              <Plus className="size-3" strokeWidth={2} />
+              New file
+            </Link>
             <Link
               href="/"
               className="inline-flex items-center gap-1.5 border border-line px-2.5 py-1.5 text-fog transition-colors hover:border-lime hover:text-lime"

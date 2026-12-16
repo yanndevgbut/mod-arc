@@ -1,6 +1,6 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
-import { getMods, getCategoryCounts, isMissingTable, toMod, type ModRow } from "@/data/mods";
+import { getMods, getCategoryCounts, isMissingTable, hasSupabaseEnv, toMod, type ModRow } from "@/data/mods";
 import { categories, PLATFORMS } from "@/data/categories";
 import type { AdminActivity, AdminReport, AdminSubmission, SubmissionStatus } from "@/lib/types";
 
@@ -163,6 +163,7 @@ export async function getActivity(): Promise<AdminActivity[]> {
 }
 
 export async function getFilesForAdmin() {
+  if (!hasSupabaseEnv()) return [];
   const supabase = await createClient();
   const { data, error } = await supabase.from("mods").select("*").order("title");
   if (error) {

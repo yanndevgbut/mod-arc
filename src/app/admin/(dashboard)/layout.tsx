@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AdminShell } from "@/components/admin/admin-shell";
-import { getMods } from "@/data/mods";
+import { getMods, hasSupabaseEnv } from "@/data/mods";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
@@ -19,15 +19,19 @@ export default async function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const [mods, supabase] = await Promise.all([getMods(), createClient()]);
+  const mods = await getMods();
   let email = "unknown";
-  try {
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    email = user?.email ?? "unknown";
-  } catch {
-    // Not signed in — email stays "unknown", proxy already redirected.
+
+  if (hasSupabaseEnv()) {
+    try {
+      const supabase = await createClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      email = user?.email ?? "unknown";
+    } catch {
+      // Not signed in — proxy already redirected.
+    }
   }
 
   return (

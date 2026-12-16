@@ -12,6 +12,14 @@ import { createPublicClient } from "@/lib/supabase/server";
 
 export const MODS_TAG = "mods";
 
+/** True when the Supabase env vars are present. */
+export function hasSupabaseEnv() {
+  return Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+  );
+}
+
 /**
  * True when PostgREST reports a table/relation that has not been created yet
  * (the migration has not been applied). Treated as an empty archive.
@@ -108,6 +116,7 @@ export function toMod(row: ModRow): Mod {
 /** All published mods. Cached and tagged for on-demand revalidation. */
 export async function getMods(): Promise<Mod[]> {
   "use cache";
+  if (!hasSupabaseEnv()) return [];
   const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("mods")
@@ -156,6 +165,7 @@ export async function getCategoryCounts(): Promise<Record<string, number>> {
 
 export async function getCollections(): Promise<Collection[]> {
   "use cache";
+  if (!hasSupabaseEnv()) return [];
   const supabase = createPublicClient();
   const { data: rows, error } = await supabase
     .from("collections")
